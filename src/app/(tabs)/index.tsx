@@ -1,17 +1,19 @@
 import { useState } from "react";
-import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CategoryCard from "../../components/CategoryCard";
 import { categories, type Category } from "../../data/categories";
 
-// A1 (static shell) + A2 (controlled search, reusable data-driven category grid).
+// A1 (static shell) + A2 (controlled search, reusable data-driven category grid) + A3 (tap opens /category/[id]).
 export default function Home() {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const trimmedQuery = searchQuery.trim();
 
-  // A2: navigation is not in scope yet, so a tap only shows which category was pressed.
+  // A3: the A2 alert is replaced by navigation. router.push runs inside the press callback (only when the user taps).
   const handleCategoryPress = (category: Category) => {
-    Alert.alert("Category selected", category.name);
+    router.push({ pathname: "/category/[id]", params: { id: category.id } });
   };
 
   return (
