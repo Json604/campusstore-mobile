@@ -36,7 +36,7 @@ export default function ProductCard({ product, onAdd }: Props) {
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, backgroundColor: "#FFFFFF", borderRadius: 12, overflow: "hidden", borderWidth: 1, borderColor: "#DCE6DF" },
+  card: { flex: 1, height: "100%", backgroundColor: "#FFFFFF", borderRadius: 12, overflow: "hidden", borderWidth: 1, borderColor: "#DCE6DF" },
   image: { width: "100%", height: 100, backgroundColor: "#DCE6DF" },
   fallback: { alignItems: "center", justifyContent: "center" },
   fallbackText: { fontSize: 30, fontWeight: "800", color: "#0B5D3B" },
