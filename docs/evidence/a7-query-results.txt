@@ -1,0 +1,23 @@
+# A7 query evidence (results read back through the Data API after the SQL Editor runs; same data)
+
+## Q3 ilike %pen%
+[{"id":15,"name":"Smooth Gel Pens (blue)","price":60.00}]
+## Q4a price < 100 ascending
+[{"id":12,"name":"Neon Sticky Notes for Revision","price":45.00}, 
+ {"id":15,"name":"Smooth Gel Pens (blue)","price":60.00}, 
+ {"id":10,"name":"Hostel Instant Noodles, masala","price":70.00}, 
+ {"id":6,"name":"Spiral Graph Book","price":85.00}, 
+ {"id":14,"name":"Adhesive Wall Hooks","price":99.00}, 
+ {"id":11,"name":"Roasted Makhana, peri-peri","price":99.00}]
+## Q2 products of Study Gear (category_id=3)
+[{"id":3,"name":"Scientific Calculator","price":549.00,"quantity":"1 piece"}, 
+ {"id":7,"name":"Foldable Laptop Stand","price":899.00,"quantity":"1 stand"}, 
+ {"id":8,"name":"Rechargeable LED Desk Lamp","price":699.00,"quantity":"1 lamp"}]
+## Q6 per-category counts incl. empty categories (LEFT JOIN semantics via embedded count)
+[{"id":1,"name":"Stationery & Notebooks","products":[{"count": 5}]}, 
+ {"id":2,"name":"Late-Night Snacks","products":[{"count": 3}]}, 
+ {"id":3,"name":"Study Gear","products":[{"count": 3}]}, 
+ {"id":4,"name":"Bottles & Mugs","products":[{"count": 3}]}, 
+ {"id":5,"name":"Room Essentials","products":[{"count": 3}]}]
+## Q7 after UPDATE: lamp row + rows with v2 image
+[{"id":8,"name":"Rechargeable LED Desk Lamp","image":"https://picsum.photos/seed/campus-lamp-v2/300/200"}]

@@ -1,0 +1,7 @@
+# A7 — Seed and query a real campus catalogue
+
+- `database/seed.sql` (run in the SQL Editor): 5 categories and **16 products** inserted in one batch. Category ids are resolved by **name**, and `on conflict` / `where not exists` guards make a re-run harmless. Image URLs are temporary placeholder photos (picsum.photos).
+- **One product was inserted manually through the Table Editor** ("Highlighter Set, 5 colours", price 110.00, Stationery & Notebooks): product count is now **17**. It is deliberately not in `seed.sql`, so the batch and the manual row never duplicate.
+- Counts per category after seeding: Stationery & Notebooks 5 (4 + manual), Late-Night Snacks 3, Study Gear 3, Bottles & Mugs 3, Room Essentials 3 — several odd counts for the later two-column UI test.
+- `database/queries.sql` — all seven exercises. The seed run in the SQL Editor ended with the per-category LEFT JOIN count; the targeted `UPDATE` of one product's image ran in the SQL Editor and verified that **exactly 1 row** changed (`rows_with_v2_image = 1`; see `a7-sql-editor-update-and-verify.pdf`). `a7-query-results.txt` has the read results (search `pen`, price < 100 ascending, Study Gear products, per-category counts, updated row), read back through the Data API.
+- Constraint behaviour (by design of the schema): a duplicate category name violates the unique constraint (the seed avoids it with `on conflict`); a product with a missing category or negative price is rejected.
