@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import type { Product } from "../data/products";
+import type { Product } from "../types/product";
 
 type Props = {
   product: Product;
@@ -25,7 +25,7 @@ export default function ProductCard({ product, onAdd }: Props) {
         </Text>
         <Text style={styles.quantity}>{product.quantity}</Text>
         <View style={styles.footer}>
-          <Text style={styles.price}>₹{product.price}</Text>
+          <Text style={styles.price}>₹{Number.isInteger(product.price) ? product.price : product.price.toFixed(2)}</Text>
           <Pressable style={({ pressed }) => [styles.add, pressed && styles.pressed]} onPress={() => onAdd(product)} accessibilityRole="button" accessibilityLabel={`Add ${product.name}`}>
             <Text style={styles.addText}>ADD</Text>
           </Pressable>
