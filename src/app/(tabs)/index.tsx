@@ -1,15 +1,49 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CategoryCard from "../../components/CategoryCard";
-import { categories, type Category } from "../../data/categories";
+import type { Category } from "../../types/category";
+import { supabase, supabaseConfigError } from "../../../utils/supabase";
 
-// A1 (static shell) + A2 (controlled search, reusable data-driven category grid) + A3 (tap opens /category/[id]).
+// A1 shell + A2 search + A3 navigation + A9: categories are now loaded from Supabase (no hardcoded cards, no local fallback).
 export default function Home() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
   const trimmedQuery = searchQuery.trim();
+
+  // A9: fetched state. `categories` is only ever filled from the database.
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(supabaseConfigError);
+  const [reloadKey, setReloadKey] = useState(0); // bumping it re-runs the effect (Retry)
+
+  useEffect(() => {
+    if (!supabase) {
+      setLoading(false); // configuration error is already in `error`
+      return;
+    }
+    let cancelled = false; // cleanup guard: ignore a response that arrives after the screen unmounted / a newer request started
+    setLoading(true);
+    setError(null);
+    supabase
+      .from("category")
+      .select("id, name, image") // explicit columns, not select("*")
+      .order("id", { ascending: true })
+      .then(({ data, error: requestError }) => {
+        if (cancelled) return;
+        if (requestError) {
+          setError(`Could not load categories: ${requestError.message}`);
+        } else {
+          // Normalise: database ids are numbers, routes and keys use strings.
+          setCategories((data ?? []).map((row) => ({ id: String(row.id), name: row.name, image: row.image })));
+        }
+        setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]); // runs once per mount (and again only when Retry changes reloadKey)
 
   // A3: the A2 alert is replaced by navigation. router.push runs inside the press callback (only when the user taps).
   const handleCategoryPress = (category: Category) => {
@@ -51,6 +85,29 @@ export default function Home() {
         <Text style={styles.sectionIntro}>
           Everything a student needs between lectures and lights-out: stationery, snacks, study gear, bottles and room essentials.
         </Text>
+        {loading && (
+          <View style={styles.stateBox} accessibilityRole="progressbar">
+            <ActivityIndicator color="#0B5D3B" />
+            <Text style={styles.stateText}>Loading categories…</Text>
+          </View>
+        )}
+        {!loading && error && (
+          <View style={[styles.stateBox, styles.errorBox]} accessibilityRole="alert">
+            <Text style={styles.errorTitle}>Something went wrong</Text>
+            <Text style={styles.stateText}>{error}</Text>
+            {supabase && (
+              <Pressable style={styles.retry} onPress={() => setReloadKey((k) => k + 1)} accessibilityRole="button">
+                <Text style={styles.retryText}>Try again</Text>
+              </Pressable>
+            )}
+          </View>
+        )}
+        {!loading && !error && categories.length === 0 && (
+          <View style={styles.stateBox}>
+            <Text style={styles.errorTitle}>No categories yet</Text>
+            <Text style={styles.stateText}>The catalogue is empty right now. Please check back later.</Text>
+          </View>
+        )}
         <View style={styles.grid}>
           {categories.map((category) => (
             <CategoryCard key={category.id} category={category} onPress={handleCategoryPress} />
@@ -78,5 +135,11 @@ const styles = StyleSheet.create({
   content: { padding: 16, gap: 8 },
   sectionTitle: { fontSize: 20, fontWeight: "700", color: "#123524" },
   sectionIntro: { fontSize: 15, lineHeight: 21, color: "#44574d" },
+  stateBox: { alignItems: "center", gap: 8, padding: 20, backgroundColor: "#FFFFFF", borderRadius: 12, borderWidth: 1, borderColor: "#DCE6DF", marginTop: 8 },
+  errorBox: { borderColor: "#E3A5A5", backgroundColor: "#FDF1F1" },
+  errorTitle: { fontSize: 16, fontWeight: "700", color: "#123524" },
+  stateText: { fontSize: 14, color: "#44574d", textAlign: "center" },
+  retry: { marginTop: 4, backgroundColor: "#0B5D3B", borderRadius: 8, paddingHorizontal: 16, paddingVertical: 8 },
+  retryText: { color: "#FFFFFF", fontWeight: "600" },
   grid: { flexDirection: "row", flexWrap: "wrap", justifyContent: "space-between", marginTop: 8 },
 });

@@ -6,3 +6,4 @@ expo-env.d.ts
 .env
 .env.local
 *.log
+web-build-*/

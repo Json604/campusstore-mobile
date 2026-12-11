@@ -1,7 +1,7 @@
 #!/bin/sh
 # Calls the Supabase Data API with the PUBLISHABLE key (safe to use in a mobile app). Usage: scripts/api-check.sh
 URL=${EXPO_PUBLIC_SUPABASE_URL:?set EXPO_PUBLIC_SUPABASE_URL (your project URL)}
-KEY=${EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY:?set EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY (publishable key only, never a secret key)}
+KEY=${EXPO_PUBLIC_SUPABASE_KEY:?set EXPO_PUBLIC_SUPABASE_KEY (publishable key only, never a secret key)}
 get() { echo "\$ GET $1"; curl -s -m 30 -w "\nHTTP %{http_code}\n" "$URL/rest/v1/$1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"; echo; }
 write() { echo "\$ $1 $2  body=$3"; curl -s -m 30 -w "\nHTTP %{http_code}\n" -X "$1" "$URL/rest/v1/$2" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -H "Prefer: return=representation" ${3:+-d "$3"}; echo; }
 case "$1" in

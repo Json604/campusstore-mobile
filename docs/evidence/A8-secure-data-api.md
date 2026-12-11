@@ -14,4 +14,4 @@ Project was created with automatic grants turned off, so before `permissions.sql
 - **Write attempts with the guest key** (`a8-write-attempts-denied.txt`): POST (insert), PATCH (update), DELETE all → **HTTP 401 permission denied** — no INSERT/UPDATE/DELETE privilege exists for `anon`.
 - Re-running `permissions.sql` is safe (policies are dropped and recreated by name, so there are no duplicates).
 
-`scripts/api-check.sh read|write` reproduces these calls (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` come from your own environment). Postman was not used; the same requests are plain `curl` calls and can be imported into Postman as `GET {{url}}/rest/v1/products?select=*&category_id=eq.3` with the two headers above.
+`scripts/api-check.sh read|write` reproduces these calls (`EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY` come from your own environment). Postman was not used; the same requests are plain `curl` calls and can be imported into Postman as `GET {{url}}/rest/v1/products?select=*&category_id=eq.3` with the two headers above.
