@@ -51,3 +51,6 @@ type Product  = { id: string; categoryId: string; name: string; price: number; q
 
 Screenshots (browser prints of the web build): `docs/screenshots/`. Images are random placeholder photos from picsum.photos and fall back to a letter tile if they cannot load.
 **Honest limits:** built and verified on the web target (react-native-web) because no phone/emulator was available here; `Alert.alert` is a no-op in react-native-web so the ADD alert text was checked in code, not on screen. Please run it once on your phone with Expo Go before a demo, and be ready for the viva prompts (controlled input, typed callback, `[id]` route, FlatList props, why `find` vs `filter`).
+
+## Week 3 — Live catalogue on Supabase
+- **A6 — Supabase project and relational schema** (`assignment-6`): `database/schema.sql`, notes in `docs/evidence/A6-supabase-schema.md`. Two related tables (`category` 1 — N `products`), identity primary keys, a foreign key with `on delete restrict`, numeric `price` with a non-negative check, a `category_id` index and RLS enabled.
