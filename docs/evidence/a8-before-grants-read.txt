@@ -1,0 +1,12 @@
+$ GET category?select=*&order=id
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.category TO anon;","message":"permission denied for table category"}
+HTTP 401
+
+$ GET products?select=*&category_id=eq.3&order=id
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.products TO anon;","message":"permission denied for table products"}
+HTTP 401
+
+$ GET products?select=id,name,price&price=lt.100&order=price
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.products TO anon;","message":"permission denied for table products"}
+HTTP 401
+

@@ -1,0 +1,23 @@
+$ GET category?select=*&order=id
+[{"id":1,"name":"Stationery & Notebooks","image":"https://picsum.photos/seed/campus-stationery/320/220","created_at":"2026-12-11T13:22:27.926717+00:00"}, 
+ {"id":2,"name":"Late-Night Snacks","image":"https://picsum.photos/seed/campus-snacks/320/220","created_at":"2026-12-11T13:22:27.926717+00:00"}, 
+ {"id":3,"name":"Study Gear","image":"https://picsum.photos/seed/campus-studygear/320/220","created_at":"2026-12-11T13:22:27.926717+00:00"}, 
+ {"id":4,"name":"Bottles & Mugs","image":"https://picsum.photos/seed/campus-bottles/320/220","created_at":"2026-12-11T13:22:27.926717+00:00"}, 
+ {"id":5,"name":"Room Essentials","image":"https://picsum.photos/seed/campus-room/320/220","created_at":"2026-12-11T13:22:27.926717+00:00"}]
+HTTP 200
+
+$ GET products?select=*&category_id=eq.3&order=id
+[{"id":3,"name":"Scientific Calculator","image":"https://picsum.photos/seed/campus-calculator/300/200","quantity":"1 piece","price":549.00,"category_id":3,"created_at":"2026-12-11T13:22:27.926717+00:00"}, 
+ {"id":7,"name":"Foldable Laptop Stand","image":"https://picsum.photos/seed/campus-laptopstand/300/200","quantity":"1 stand","price":899.00,"category_id":3,"created_at":"2026-12-11T13:22:27.926717+00:00"}, 
+ {"id":8,"name":"Rechargeable LED Desk Lamp","image":"https://picsum.photos/seed/campus-lamp/300/200","quantity":"1 lamp","price":699.00,"category_id":3,"created_at":"2026-12-11T13:22:27.926717+00:00"}]
+HTTP 200
+
+$ GET products?select=id,name,price&price=lt.100&order=price
+[{"id":12,"name":"Neon Sticky Notes for Revision","price":45.00}, 
+ {"id":15,"name":"Smooth Gel Pens (blue)","price":60.00}, 
+ {"id":10,"name":"Hostel Instant Noodles, masala","price":70.00}, 
+ {"id":6,"name":"Spiral Graph Book","price":85.00}, 
+ {"id":11,"name":"Roasted Makhana, peri-peri","price":99.00}, 
+ {"id":14,"name":"Adhesive Wall Hooks","price":99.00}]
+HTTP 200
+
